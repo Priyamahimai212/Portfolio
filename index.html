@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priyadharshini | Portfolio</title>
+  <style>
+    :root {
+      --primary: #2c3646;
+      --secondary: #1b2f4f;
+      --light: #d7e1e5;
+      --highlight: #9e8772;
+      --accent: #9b887d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--primary);
+      color: white;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Smooth fade-in animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      padding: 80px 20px;
+      text-align: center;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: var(--highlight);
+      letter-spacing: 2px;
+      animation: fadeInUp 1.5s ease-out;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      color: var(--light);
+      margin-top: 10px;
+      animation: fadeInUp 2s ease-out;
+    }
+
+    header a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 28px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: 0.3s;
+      animation: fadeInUp 2.5s ease-out;
+    }
+
+    header a:hover {
+      background: var(--highlight);
+      color: var(--primary);
+      transform: scale(1.1);
+    }
+
+    section {
+      padding: 80px 20px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    section h2 {
+      text-align: center;
+      margin-bottom: 50px;
+      font-size: 2.2rem;
+      color: var(--highlight);
+      position: relative;
+    }
+
+    section h2::after {
+      content: "";
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .about, .skills, .projects, .contact {
+      background: var(--light);
+      color: var(--primary);
+      border-radius: 12px;
+      margin: 20px auto;
+      padding: 40px;
+      max-width: 1000px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about:hover, .skills:hover, .projects:hover, .contact:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .skill {
+      background: var(--highlight);
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: transform 0.3s ease, background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .skill:hover {
+      background: var(--accent);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .projects .project {
+      margin-bottom: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      background: var(--highlight);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    }
+
+    .project a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .experience {
+  background: var(--light);
+  color: var(--primary);
+  border-radius: 12px;
+  margin: 20px auto;
+  padding: 40px;
+  max-width: 1000px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Add same hover effect */
+.experience:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* Keep the inner items styling */
+.experience-list .exp-item {
+  margin-bottom: 25px;
+  padding: 20px;
+  background: var(--highlight);
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Add hover effect to items */
+.experience-list .exp-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+
+    .contact form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .contact input, .contact textarea {
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .contact button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact button:hover {
+      background: var(--primary);
+      color: var(--highlight);
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: var(--primary);
+      text-align: center;
+      padding: 20px;
+      color: var(--light);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--highlight);
+      margin: 0 10px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header>
+    <h1>Priyadharshini</h1>
+    <p>Full-Stack Developer | Generative AI Developer | Innovator</p>
+    <a href="Priyamahi_Resume.pdf">Download Resume</a>
+  </header>
+
+  <!-- About -->
+  <section class="about">
+    <h2>About Me</h2>
+    <p>
+      I am Priyadharshini, a passionate developer with strong interests in full-stack development and artificial intelligence.  
+      I have recently completed my Postgraduate degree in <b>MCA</b> at <b>Bharathiyar University, Coimbatore</b>.  
+      Before that, I earned my Undergraduate degree in <b>B.Sc. IT</b> at <b>Bharathidasan University, Tiruchirapalli</b>.  
+      I have hands-on experience through an internship at <b>Netesenz Technologies LLP</b> as a <b>Generative AI Developer</b>.  
+      My technical expertise includes <b>Java, Python, HTML, CSS, Bootstrap, JavaScript, Node.js, React.js, and PHP</b>.  
+      I am passionate about solving real-world challenges through technology, from AI-driven solutions to smart web applications.  
+      My career goal is to contribute to innovative projects at the international level, bringing creativity and problem-solving skills to global teams.  
+    </p>
+  </section>
+  
+
+  <!-- Skills -->
+  <section class="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <div class="skill">Java</div>
+      <div class="skill">Python</div>
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">Bootstrap</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Node.js</div>
+      <div class="skill">React.js</div>
+      <div class="skill">PHP</div>
+    </div>
+  </section>
+  
+
+  <!-- Projects -->
+  <section class="projects">
+    <h2>Projects</h2>
+  
+    <div class="project">
+      <h3>Webinar and Conference Intimation System</h3>
+      <p>
+        A web-based application designed to manage and notify users about upcoming 
+        webinars and conferences, ensuring timely communication and scheduling. 
+      </p>
+      <p><b>Tech Stack:</b> Frontend - PHP | Backend - MySQL</p>
+    </div>
+  
+    <div class="project">
+      <h3>Revitalizing Heritage Sites</h3>
+      <p>
+        A tourism-focused platform that showcases heritage places, nearby accommodations, 
+        travel options, and personalized travel planning for visitors. 
+      </p>
+      <p><b>Tech Stack:</b> Frontend - HTML, CSS, JavaScript | Backend - Java</p>
+    </div>
+  
+    <div class="project">
+      <h3>Gait Analysis and Freezing Detection in Parkinson's Disease</h3>
+      <p>
+        A healthcare project that detects gait patterns and freezing episodes in 
+        Parkinson’s patients using Principal Component Analysis (PCA) and deep learning techniques. 
+      </p>
+      <p><b>Tech Stack:</b> Python, PCA, Deep Learning</p>
+    </div>
+  
+  </section>
+  
+
+  <section class="experience">
+    <h2>Experience</h2>
+    <div class="experience-list">
+      
+      <div class="exp-item">
+        <h3>Generative AI Developer (Internship)</h3>
+        <p><b>Netesenz Technologies LLP</b> | 2025</p>
+        <p>
+          Worked on developing and experimenting with Generative AI models and tools. 
+          Contributed to research and implementation of AI-driven solutions, 
+          focusing on real-world applications.
+        </p>
+      </div>
+  
+      <div class="exp-item">
+        <h3>Academic Projects</h3>
+        <p><b>Bharathiyar University (MCA)</b> | 2023 – 2025</p>
+        <ul>
+          
+          <li>Created <b>Revitalizing Heritage Sites</b> Tourism website with travel planning features.</li>
+          <li>Created <b>Gait Analysis and freezing detection in Parkinson's Disease using PCA</b> Built a healthcare solution for detecting gait patterns and freezing episodes 
+            using PCA and deep learning.  </li>
+        </ul>
+      </div>
+  
+    </div>
+  </section>
+  
+
+  <!-- Contact -->
+  <section class="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Priyadharshini | Connect on 
+      <a href="https://www.linkedin.com/in/priyamahi03" target="_blank" style="color:#9b887d;">LinkedIn</a> 
+      & 
+      <a href="https://github.com/Priyamahimai212" target="_blank" style="color:#9b887d;">GitHub</a>
+    </p>
+  </footer>
+
+</body>
+</html>
